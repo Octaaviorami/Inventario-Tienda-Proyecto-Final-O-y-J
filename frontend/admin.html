@@ -120,20 +120,20 @@
                         <div class="form-row">
                             <div class="form-group">
                                 <label>Nombre del Producto</label>
-                                <input type="text" placeholder="Ingrese el nombre del producto">
+                                <input type="text" id="producto-nombre" placeholder="Ingrese el nombre del producto">
                             </div>
                             <div class="form-group">
-                                <label>Categoría</label>
-                                <input type="text" placeholder="Ingrese la categoría">
+                                <label>Stock</label>
+                                <input type="number" id="producto-stock" placeholder="Ingrese el stock">
                             </div>
                         </div>
                         <div class="form-group">
                             <label>Descripción</label>
-                            <textarea placeholder="Descripción del producto"></textarea>
+                            <textarea id="producto-descripcion" placeholder="Descripción del producto"></textarea>
                         </div>
                         <div class="form-group">
                             <label>Precio</label>
-                            <input type="number" step="0.01" value="0.00">
+                            <input type="number" id="producto-precio" step="0.01" value="0.00">
                         </div>
                         <button type="submit" class="btn-primary">
                             <i class="fas fa-plus"></i>
@@ -149,42 +149,14 @@
                             <thead>
                                 <tr>
                                     <th>Nombre</th>
-                                    <th>Categoría</th>
+                                    <th>Descripción</th>
                                     <th>Precio</th>
                                     <th>Stock</th>
+                                    <th>Acciones</th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Producto Ejemplo</td>
-                                    <td>Categoría Ejemplo</td>
-                                    <td>$1299.99</td>
-                                    <td>5</td>
-                                </tr>
-                                <tr>
-                                    <td>Producto Ejemplo</td>
-                                    <td>Categoría Ejemplo</td>
-                                    <td>$89.99</td>
-                                    <td>0</td>
-                                </tr>
-                                <tr>
-                                    <td>Producto Ejemplo</td>
-                                    <td>Categoría Ejemplo</td>
-                                    <td>$149.99</td>
-                                    <td>2</td>
-                                </tr>
-                                <tr>
-                                    <td>Producto Ejemplo</td>
-                                    <td>Categoría Ejemplo</td>
-                                    <td>$399.99</td>
-                                    <td>8</td>
-                                </tr>
-                                <tr>
-                                    <td>Producto Ejemplo</td>
-                                    <td>Categoría Ejemplo</td>
-                                    <td>$299.99</td>
-                                    <td>1</td>
-                                </tr>
+                            <tbody id="productos-table-body">
+                                <!-- Los datos se cargarán aquí desde la API -->
                             </tbody>
                         </table>
                     </div>

@@ -44,15 +44,44 @@ document.addEventListener('DOMContentLoaded', function() {
     function showSection(sectionId) {
         // Oculta todas las secciones
         sections.forEach(sec => sec.style.display = 'none');
-        
+
         // Muestra la sección seleccionada
         const section = document.getElementById(sectionId);
         if (section) {
             section.style.display = 'block';
         }
-        
+
         // Actualiza el header
         updateHeader(sectionId);
+
+        if (sectionId === 'productos-section') {
+            loadProductos();
+        }
+    }
+
+    // Cargar productos desde el backend
+    function loadProductos() {
+        fetch('http://localhost:8080/api/productos')
+            .then(response => response.json())
+            .then(data => {
+                const tableBody = document.querySelector('#productos-section .data-table tbody');
+                tableBody.innerHTML = '';
+                data.forEach(producto => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${producto.nombre}</td>
+                        <td>${producto.descripcion}</td>
+                        <td>${producto.precio}</td>
+                        <td>${producto.stock}</td>
+                        <td>
+                            <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                            <button class="btn-icon"><i class="fas fa-trash"></i></button>
+                        </td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            })
+            .catch(error => console.error('Error al cargar productos:', error));
     }
 
     // Event listeners para navegación
@@ -121,20 +150,49 @@ document.addEventListener('DOMContentLoaded', function() {
     forms.forEach(form => {
         form.addEventListener('submit', function(e) {
             e.preventDefault();
-            
-            // Simular envío de formulario
-            const submitBtn = form.querySelector('button[type="submit"]');
-            const originalText = submitBtn.textContent;
-            
-            submitBtn.textContent = 'Procesando...';
-            submitBtn.disabled = true;
-            
-            setTimeout(() => {
-                alert('Datos guardados exitosamente');
-                form.reset();
-                submitBtn.textContent = originalText;
-                submitBtn.disabled = false;
-            }, 1000);
+
+            if (form.closest('#productos-section')) {
+                const nombre = form.querySelector('#producto-nombre').value;
+                const descripcion = form.querySelector('#producto-descripcion').value;
+                const precio = form.querySelector('#producto-precio').value;
+                const stock = form.querySelector('#producto-stock').value;
+
+                const producto = {
+                    nombre,
+                    descripcion,
+                    precio,
+                    stock
+                };
+
+                fetch('http://localhost:8080/api/productos', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(producto)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Producto guardado:', data);
+                    form.reset();
+                    loadProductos();
+                })
+                .catch(error => console.error('Error al guardar producto:', error));
+            } else {
+                // Simular envío de formulario para otros forms
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+
+                submitBtn.textContent = 'Procesando...';
+                submitBtn.disabled = true;
+
+                setTimeout(() => {
+                    alert('Datos guardados exitosamente');
+                    form.reset();
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                }, 1000);
+            }
         });
     });
 
