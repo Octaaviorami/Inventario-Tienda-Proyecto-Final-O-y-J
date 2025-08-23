@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Cargar productos desde el backend
     function loadProductos() {
-        fetch('http://localhost:8080/api/productos')
+        fetch('/api/productos')
             .then(response => response.json())
             .then(data => {
                 const tableBody = document.querySelector('#productos-section .data-table tbody');
@@ -164,7 +164,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     stock
                 };
 
-                fetch('http://localhost:8080/api/productos', {
+                fetch('/api/productos', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'
